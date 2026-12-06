@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор Промптів</title>
+    <style>
+        :root {
+            --bg: #121318;
+            --card: #1b1d26;
+            --chip: #252836;
+            --accent: #6c5ce7;
+            --text: #f1f2f6;
+            --muted: #a4b0be;
+            --border: #2f3542;
+            --success: #2ed573;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            z-index: 100;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        .prompt-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            padding: 12px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            resize: none;
+            height: 84px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        button {
+            background: var(--chip);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.15s;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+        }
+
+        button.copy-btn {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .category {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .cat-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .tag-card {
+            background: var(--chip);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tag-card:hover {
+            border-color: var(--accent);
+        }
+
+        .tag-card.active {
+            background: rgba(108, 92, 231, 0.2);
+            border-color: var(--accent);
+        }
+
+        .tag-ua {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        .tag-desc {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        .tag-en {
+            font-size: 0.75rem;
+            color: #7bed9f;
+            font-family: monospace;
+            margin-top: 2px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: #121318;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            opacity: 0;
+            transition: 0.25s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="prompt-row">
+        <textarea id="output" readonly placeholder="Натискайте на картки нижче, щоб зібрати промпт..."></textarea>
+    </div>
+    <div class="actions">
+        <button onclick="randomSelect()">🎲 Випадковий</button>
+        <button onclick="clearAll()">Очистити</button>
+        <button class="copy-btn" onclick="copyPrompt()">Копіювати промпт</button>
+    </div>
+</div>
+
+<div id="app"></div>
+<div class="toast" id="toast">Скопійовано!</div>
+
+<script>
+    const data = [
+        {
+            title: "1. Стиль та Якість",
+            items: [
+                {
+                    ua: "Деталізований хентай-арт",
+                    desc: "Базовий високий рівень опрацювання аніме-ілюстрації",
+                    en: "(Hentai, detailed hentai art, masterpiece, best quality, very aesthetic:1.25)"
+                },
+                {
+                    ua: "Цифрова ілюстрація з різким фокусом",
+                    desc: "Чіткі лінії та висока деталізація дрібних елементів",
+                    en: "(Anime hentai, digital illustration, sharp focus, intricate details:1.25)"
+                },
+                {
+                    ua: "Цел-шейдинг і чистий контур",
+                    desc: "Класичний аніме-покрас із чіткими межами тіней і яскравими кольорами",
+                    en: "(2D hentai, vibrant colors, cel shading, clean lines, highres, absurdres:1.25)"
+                },
+                {
+                    ua: "Мальовничий стиль та об'ємне світло",
+                    desc: "М'які переходи тіней та атмосферні промені світла",
+                    en: "(painterly style, soft lighting, dynamic shading, masterpiece, volumetric lighting:1.25)"
+                },
+                {
+                    ua: "Ретро-аніме 90-х",
+                    desc: "Естетика старих аніме з легкою зернистістю плівки",
+                    en: "(retro anime style, 90s aesthetic, cel shading, analog film grain:1.25)"
+                },
+                {
+                    ua: "Глянцевий фініш та відблиски",
+                    desc: "Глибокі тіні та реалістичні віддзеркалення на шкірі й матеріалах",
+                    en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)"
+                }
+            ]
+        },
+        {
+            title: "2. Персонажі в кадрі",
+            items: [
+                { ua: "1 дівчина (Соло)", desc: "Один жіночий персонаж у центрі уваги", en: "1girl, solo" },
+                { ua: "2 дівчини (Дует)", desc: "Два жіночі персонажі разом", en: "2girls, multiple girls, duo" },
+                { ua: "Дівчина і хлопець (Дует)", desc: "Парна сцена між чоловіком і жінкою", en: "1girl and 1boy, duo, mixed species" },
+                { ua: "Футанарі (Соло)", desc: "Жіночий персонаж із чоловічими геніталіями", en: "futanari, intersex, solo" },
+                { ua: "1 хлопець (Соло)", desc: "Один чоловічий персонаж", en: "1boy, solo male" }
+            ]
+        },
+        {
+            title: "3. Раса / Вид",
+            items: [
+                { ua: "Кішка (Feline)", desc: "Котячі вуха, хвіст та деталізовані лапки", en: "(furry cat, cat ears, tail, feline, detailed paws:1.15)" },
+                { ua: "Собака (Canine)", desc: "Собачі вуха, пухнастий хвіст та мокрий ніс", en: "(furry dog, canine ears, fluffy tail, canine, wet nose:1.15)" },
+                { ua: "Дракон (Dragon)", desc: "Роги, луска, хвіст і вертикальні зіниці", en: "(furry dragon, horns, scales, tail, draconian, slit pupils:1.15)" },
+                { ua: "Лисиця / Кіцуне (Fox)", desc: "Пухнастий хвіст і витягнута мордочка", en: "(furry fox, kitsune, multi-tailed, fluffy tail, vulpine, sharp muzzle:1.15)" },
+                { ua: "Вовк (Wolf)", desc: "Дикі вуха, густе хутро та гострі ікла", en: "(furry wolf, wild ears, thick fur, canine, sharp fangs:1.15)" },
+                { ua: "Кролик (Rabbit)", desc: "Довгі вуха та м'які щічки", en: "(furry rabbit, long bunny ears, lagomorph, soft cheeks:1.15)" },
+                { ua: "Тигр (Tiger)", desc: "Смугасте хутро, великі лапи та атлетичність", en: "(furry tiger, striped fur, big paws, feline, muscular build:1.15)" },
+                { ua: "Акула (Shark)", desc: "Гострі зуби, плавник і зябра", en: "(furry shark, sharp teeth, fin, shark girl, gills:1.15)" },
+                { ua: "Олень (Deer)", desc: "Гіллясті роги та ніжний погляд", en: "(furry deer, antlers, gentle eyes, cervid, soft fur:1.15)" },
+                { ua: "Кажан (Bat)", desc: "Шкірясті крила, ікла та великі вуха", en: "(furry bat, leathery wings, fangs, chiropteran, large ears:1.15)" },
+                { ua: "Кінь (Horse)", desc: "Кінські вуха та густа грива", en: "(furry horse, equine ears, mane, equine, strong jaw:1.15)" },
+                { ua: "Ящірка (Lizard)", desc: "Рептильна луска та вертикальні зіниці", en: "(furry lizard, scales, slit pupils, reptilian, tail:1.15)" },
+                { ua: "Змія / Ламія (Snake)", desc: "Довгий зміїний хвіст замість ніг і луска", en: "(furry snake, lamia tail, scales, naga, coils:1.15)" },
+                { ua: "Єнот (Raccoon)", desc: "Смугастий хвіст і темна «маска» навколо очей", en: "(furry raccoon, ringed tail, mask, procyonid, fluffy cheeks:1.15)" },
+                { ua: "Гієна (Hyena)", desc: "Плямисте хутро, великі округлі вуха", en: "(furry hyena, spotted fur, big ears, hyaenid, powerful build:1.15)" },
+                { ua: "Пантера (Panther)", desc: "Гладке чорне глянцеве хутро і жовті очі", en: "(furry panther, sleek black glossy fur, yellow eyes, feline:1.15)" },
+                { ua: "Червона панда", desc: "Пухнастий смугастий хвіст та округлі вушка", en: "(furry red panda, fluffy striped tail, rounded ears:1.15)" },
+                { ua: "Синт (Synth)", desc: "Кібернетична рептилія з неоновими лініями", en: "(furry synth, robotic parts, glowing lines, cybernetic enhancements:1.15)" },
+                { ua: "Протоген (Protogen)", desc: "Кіборг із цифровим візором замість обличчя", en: "(furry protogen, visor face, glowing ears, digital display screen:1.15)" }
+            ]
+        },
+        {
+            title: "4. Хутро та Текстура",
+            items: [
+                { ua: "Біле хутро", desc: "Чиста світла шерсть", en: "white fur, clean texture" },
+                { ua: "Чорне хутро", desc: "Гладке темне забарвлення", en: "black fur, sleek texture" },
+                { ua: "Руде / Помаранчеве", desc: "Яскраве руде хутро з відмітинами", en: "orange fur, vibrant markings" },
+                { ua: "Сіре хутро", desc: "М'який сірий градієнт", en: "grey fur, soft gradient" },
+                { ua: "Коричневе хутро", desc: "Природні теплі відтінки", en: "brown fur, natural tones" },
+                { ua: "Двоколірне хутро", desc: "Контрастне поєднання двох кольорів", en: "two-tone fur, contrasting markings" },
+                { ua: "Плямисте хутро", desc: "Деталізований візерунок із плям", en: "spotted fur, detailed pattern" },
+                { ua: "Смугасте хутро", desc: "Тигрові смужки по тілу", en: "striped fur, tiger markings" },
+                { ua: "Глянцеве / Мокре хутро", desc: "Блискуча волога текстура шерсті", en: "sleek glossy fur, wet fur texture" },
+                { ua: "Пухнасте хутро", desc: "Об'ємна м'яка шерсть високої деталізації", en: "fluffy fur, soft volume, high detail" }
+            ]
+        },
+        {
+            title: "5. Очі",
+            items: [
+                { ua: "Блакитні очі", desc: "Деталізована блакитна райдужка", en: "blue eyes, detailed iris" },
+                { ua: "Зелені очі", desc: "Виразний зелений погляд", en: "green eyes, expressive gaze" },
+                { ua: "Жовті очі", desc: "Яскраві очі з легким світінням", en: "yellow eyes, glowing rim" },
+                { ua: "Бурштинові очі", desc: "Насичений медово-золотий колір", en: "amber eyes, sharp pupils" },
+                { ua: "Фіолетові очі", desc: "Глибокий фіолетовий відтінок", en: "purple eyes, deep gaze" },
+                { ua: "Гетерохромія", desc: "Очі різного кольору", en: "heterochromia, unique eyes" },
+                { ua: "Вертикальні зіниці", desc: "Хижі котячі/рептильні зіниці", en: "slit pupils, intense look" },
+                { ua: "Очі, що світяться", desc: "Ефект світіння очей у темряві", en: "glowing eyes, light emission" },
+                { ua: "Зіниці-сердечка", desc: "Вираз сильного збудження та ейфорії", en: "heart-shaped pupils, ecstasy eyes" }
+            ]
+        },
+        {
+            title: "6. Статура",
+            items: [
+                { ua: "Пишні форми (Curvy)", desc: "Широкі стегна та соковиті ноги", en: "curvy, wide hips, thick thighs" },
+                { ua: "Атлетична / М'язиста", desc: "Рельєфний прес і підтягнуте тіло", en: "muscular, toned abs, athletic build, defined muscles" },
+                { ua: "Струнка / Витончена", desc: "Тендітна, делікатна фігура", en: "slender, soft body, delicate frame" },
+                { ua: "Пісочний годинник", desc: "Великі груди, тонка талія, широкі стегна", en: "voluptuous, large breasts, wide hips, hourglass figure" }
+            ]
+        },
+        {
+            title: "7. Одяг та Аксесуари",
+            items: [
+                { ua: "Повністю оголений(а)", desc: "Без жодного одягу", en: "naked, completely nude, no clothes" },
+                { ua: "Порваний одяг", desc: "Розірвана тканина, що оголює тіло", en: "torn clothes, ripped fabric, exposed skin" },
+                { ua: "Латексний бондаж", desc: "Блискучі ремені, що щільно облягають тіло", en: "latex bondage, shiny straps, tight fit, reflective material" },
+                { ua: "Шкіряна портупея", desc: "Ремінці з металевими пряжками", en: "leather harness, metal buckles, straps" },
+                { ua: "Прозора білизна", desc: "Мереживо та делікатні ремінці", en: "transparent lingerie, lace panties, delicate straps" },
+                { ua: "Панчохи в сіточку", desc: "Тіло голе, лише колготки/панчохи в сітку", en: "fishnet stockings, naked under, tight mesh" },
+                { ua: "Нашийник і повідець", desc: "Нашийник із металевим кільцем", en: "collar and leash, metal ring, heavy choker" },
+                { ua: "Фартух покоївки", desc: "Лише мереживний фартух на голе тіло", en: "maid apron, naked under, frills" },
+                { ua: "Мікро-бікіні", desc: "Купальник на тонких зав'язках", en: "micro bikini, thin strings, tan lines" }
+            ]
+        },
+        {
+            title: "8. Дія та Поза",
+            items: [
+                { ua: "Проникнення (Вагінальний секс)", desc: "Класичний статевий акт із деталізацією", en: "(furry vagina, sex, penetration, fluid leaking:1.1)" },
+                { ua: "Мінет (Blowjob / Deepthroat)", desc: "Оральний секс із поглядом вгору", en: "(blowjob, furry penis, deepthroat, saliva string, sex, look up:1.1)" },
+                { ua: "Поза ззаду (Doggy style)", desc: "Глибоке проникнення з вигнутою спиною", en: "(doggy style, furry sex, deep penetration, sweat, arching back:1.1)" },
+                { ua: "Місіонерська поза", desc: "Обличчям до обличчя, зоровий контакт і поцілунки", en: "(missionary position, furry sex, eye contact, kissing, chest to chest:1.1)" },
+                { ua: "Наїзниця (Cowgirl)", desc: "Персонаж зверху в динамічному русі", en: "(cowgirl position, riding furry penis, sex, bouncing, fluid dynamics:1.1)" },
+                { ua: "Грудьми (Paizuri)", desc: "Стимуляція грудьми з поглядом угору", en: "(paizuri, furry breasts, cleavage sex, looking up, thick cum:1.1)" },
+                { ua: "Лапками (Footjob)", desc: "Стимуляція ступнями / подушечками лап", en: "(footjob, furry paws, sole fetish, sex, playful expression:1.1)" },
+                { ua: "Рукою (Handjob)", desc: "Мастурбація партнера рукою", en: "(handjob, milking furry penis, sticky pre-cum, pulsing shaft:1.1)" },
+                { ua: "Анальний секс", desc: "Анальне проникнення", en: "(anal sex, furry, tight pucker, stretching, heavy sweating:1.1)" },
+                { ua: "Пестощі пальцями (Fingering)", desc: "Стимуляція пальцями, багато вологи", en: "(fingering, furry vagina, dripping wet, squirt, glistening fluids:1.1)" },
+                { ua: "Розсунуті ноги (Крупний план)", desc: "Демонстрація анатомії зблизька", en: "(spread legs, show furry vagina, spreading pussy, close-up, detailed anatomy:1.1)" },
+                { ua: "Фініш всередину (Creampie)", desc: "Сім'явиверження всередину", en: "(cum inside, creampie, internal cumshot, fluid leaking, belly bulge:1.1)" },
+                { ua: "На обличчя (Facial)", desc: "Сім'явиверження на обличчя з відкритим ротом", en: "(facial, cum on face, sticky cum, open mouth, closed eyes:1.1)" },
+                { ua: "Жорсткий секс (Rough)", desc: "Укуси, подряпини, піт і важке дихання", en: "(rough sex, biting, scratching, marks on skin, heavy sweat, deep panting:1.1)" },
+                { ua: "Шльопання (Spanking)", desc: "Почервоніла шкіра та збентеження", en: "(spanking, ass smacking, flushed skin, heavy blushing:1.1)" }
+            ]
+        },
+        {
+            title: "9. Емоції, Ракурс та Світло",
+            items: [
+                { ua: "Сильний рум'янець", desc: "Збентежений, сором'язливий вираз обличчя", en: "blushing, heavy blushing, shy expression, soft embarrassment" },
+                { ua: "Ахегао (Ahegao)", desc: "Закочені очі, висунутий язик і слина", en: "ahegao, rolling eyes, tongue out, saliva string, drooling, total pleasure" },
+                { ua: "Погляд у камеру", desc: "Прямий спокусливий погляд і посмішка", en: "looking at viewer, direct gaze, seductive smile, winking, confident" },
+                { ua: "Вид ззаду (Динамічний кут)", desc: "Ракурс зі спини з ефектною композицією", en: "from behind, dynamic angle, dramatic composition, foreshortening" },
+                { ua: "Від першої особи (POV)", desc: "Погляд зверху вниз очима партнера", en: "pov, first-person view, looking down, immersive angle, intimate perspective" },
+                { ua: "Крупний план обличчя", desc: "Фокус на очах, краплях поту та емоціях", en: "close-up, face focus, sweat drops, detailed eyes, intense emotion, micro details" },
+                { ua: "Драматичне контрове світло", desc: "Глибокі тіні та світловий контур навколо тіла", en: "dramatic lighting, rim lighting, deep shadows, cinematic contrast, subsurface scattering" },
+                { ua: "Сльози задоволення", desc: "Відкритий рот, важке дихання і вигнута спина", en: "crying from pleasure, tearful eyes, open mouth, panting, arched back, shivers" }
+            ]
+        },
+        {
+            title: "10. Локація",
+            items: [
+                { ua: "Спальня (Місячне світло)", desc: "Зім'яті простирадла та світло з вікна", en: "(bedroom, messy bed, rumpled bedsheets, moonlight through window, cozy lighting:0.9)" },
+                { ua: "Нічний магічний ліс", desc: "Світлячки, гриби, що світяться, і дерева", en: "(forest, night, glowing mushrooms, mystical trees, fireflies, volumetric light:0.9)" },
+                { ua: "Душова / Ванна кімната", desc: "Пара, кахель та краплі води на тілі", en: "(bathroom, steamy shower, tiled walls, water drops, mist, condensation:0.9)" },
+                { ua: "Підземелля / Данж", desc: "Кам'яні стіни, ланцюги та світло смолоскипів", en: "(dungeon, stone walls, chains, shackles, dark atmosphere, torch light:0.9)" },
+                { ua: "Пентхаус із панорамними вікнами", desc: "Вогні нічного міста на фоні", en: "(luxury penthouse, floor-to-ceiling windows, city lights bokeh, soft interior glow:0.9)" },
+                { ua: "Гаряче джерело (Онсен)", desc: "Купальня на відкритому повітрі, пара і каміння", en: "(onsen, hot spring, steam, rocks, outdoor bath, falling leaves, mist:0.9)" },
+                { ua: "Шкільний клас", desc: "Порожні парти, дошка та денне світло з вікон", en: "(classroom, empty desks, chalk board, dramatic window light, dust motes:0.9)" },
+                { ua: "Балкон вночі", desc: "Нічне небо, вогні міста та вітер у хутрі", en: "(balcony, night sky, city lights background, wind blowing fur, cinematic:0.9)" },
+                { ua: "Науково-фантастична лабораторія", desc: "Панелі керування, трубки та синє неонове світло", en: "(sci-fi laboratory, control panels, glowing blue wires, tubes, reflections:0.9)" }
+            ]
+        }
+    ];
+
+    const selected = new Map();
+
+    function render() {
+        const app = document.getElementById('app');
+        data.forEach((cat, catIdx) => {
+            const section = document.createElement('div');
+            section.className = 'category';
+
+            const title = document.createElement('div');
+            title.className = 'cat-title';
+            title.textContent = cat.title;
+            section.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+
+            cat.items.forEach((item, itemIdx) => {
+                const key = `${catIdx}-${itemIdx}`;
+                const card = document.createElement('div');
+                card.className = 'tag-card';
+                card.dataset.key = key;
+                card.innerHTML = `
+                    <div class="tag-ua">${item.ua}</div>
+                    <div class="tag-desc">${item.desc}</div>
+                    <div class="tag-en">${item.en}</div>
+                `;
+                card.onclick = () => {
+                    if (selected.has(key)) {
+                        selected.delete(key);
+                        card.classList.remove('active');
+                    } else {
+                        selected.set(key, { order: catIdx * 100 + itemIdx, en: item.en });
+                        card.classList.add('active');
+                    }
+                    updatePrompt();
+                };
+                grid.appendChild(card);
+            });
+
+            section.appendChild(grid);
+            app.appendChild(section);
+        });
+    }
+
+    function updatePrompt() {
+        const header = "(score_9, score_8_up, score_7_up, score_6_up:1.3), source_furry, source_anime, rating_explicit";
+        const sorted = Array.from(selected.values())
+            .sort((a, b) => a.order - b.order)
+            .map(x => x.en);
+
+        document.getElementById('output').value = sorted.length > 0
+            ? `${header}, ${sorted.join(', ')}`
+            : '';
+    }
+
+    function clearAll() {
+        selected.clear();
+        document.querySelectorAll('.tag-card').forEach(c => c.classList.remove('active'));
+        updatePrompt();
+    }
+
+    function randomSelect() {
+        clearAll();
+        data.forEach((cat, catIdx) => {
+            const itemIdx = Math.floor(Math.random() * cat.items.length);
+            const key = `${catIdx}-${itemIdx}`;
+            selected.set(key, { order: catIdx * 100 + itemIdx, en: cat.items[itemIdx].en });
+            const card = document.querySelector(`.tag-card[data-key="${key}"]`);
+            if (card) card.classList.add('active');
+        });
+        updatePrompt();
+    }
+
+    function copyPrompt() {
+        const box = document.getElementById('output');
+        if (!box.value) return;
+        box.select();
+        document.execCommand('copy');
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    render();
+</script>
+
+</body>
+</html>
