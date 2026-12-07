@@ -198,6 +198,8 @@
                 { ua: "Деталізований хентай-арт", desc: "Високий рівень опрацювання ілюстрації", en: "(Hentai, detailed hentai art, masterpiece, best quality, very aesthetic:1.25)" },
                 { ua: "Цифрова ілюстрація", desc: "Чіткі лінії та висока деталізація", en: "(Anime hentai, digital illustration, sharp focus, intricate details:1.25)" },
                 { ua: "Цел-шейдинг і чистий контур", desc: "Класичний стиль з чіткими межами тіней", en: "(2D hentai, vibrant colors, cel shading, clean lines, highres, absurdres:1.25)" },
+                { ua: "Ручний малюнок / Живопис пензлем", desc: "Якісний ефект ручного малювання з живими мазками, текстурою полотна та художнім лайном", en: "(hand-drawn, traditional media, digital painting, visible brushstrokes, sketchy lineart, textured canvas, fine art illustration, masterpiece:1.3)" },
+                { ua: "Акварель та туш (Художній арт)", desc: "Витончений ручний лайн пером із м'якими акварельними переливами на папері", en: "(watercolor medium, ink lineart, hand-painted, soft color bleeding, watercolor paper texture, artistic illustration, masterpiece:1.25)" },
                 { ua: "Мальовничий стиль та світло", desc: "М'які переходи та атмосферні промені", en: "(painterly style, soft lighting, dynamic shading, masterpiece, volumetric lighting:1.25)" },
                 { ua: "Ретро-аніме 90-х", desc: "Естетика старих аніме з зернистістю плівки", en: "(retro anime style, 90s aesthetic, cel shading, analog film grain:1.25)" },
                 { ua: "Глянцевий фініш та відблиски", desc: "Реалістичні віддзеркалення та контраст", en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)" }
@@ -415,13 +417,11 @@
             return;
         }
 
-        // Перевіряємо, чи обрано хоча б одну фурі-расу у категорії "3. Раса / Вид" (catIdx === 2)
         const hasFurryRace = items.some(x => x.catIdx === 2 && x.isFurry === true);
 
         let rawText = items.map(x => x.en).join(', ');
 
         if (!hasFurryRace) {
-            // Прибираємо слово "furry" з тегів дій, кольорів (fur -> hair) та анатомії, якщо обрано людину/ельфа/демона
             rawText = rawText
                 .replace(/\bfurry\s+vagina\b/gi, 'vagina')
                 .replace(/\bfurry\s+penis\b/gi, 'penis')
