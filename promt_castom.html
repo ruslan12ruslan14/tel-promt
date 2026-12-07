@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
@@ -210,7 +210,7 @@ html_content = """<!DOCTYPE html>
                 { ua: "1 хлопець (Соло)", desc: "Один чоловічий персонаж", en: "1boy, solo male" },
                 { ua: "Футанарі / Інтерсекс", desc: "Жіночий персонаж із чоловічими геніталіями", en: "futanari, intersex, solo" },
                 { ua: "2 дівчини (Юрі / Дует)", desc: "Два жіночі персонажі разом", en: "2girls, multiple girls, duo" },
-                { ua: "Дівчина і хлопець (Пара)", desc: "Класична змішана пара", en: "1girl and 1boy, duo, mixed species" },
+                { ua: "Дівчина і хлопець (Пара)", desc: "Класична змішана пара", en: "1girl and 1boy, duo" },
                 { ua: "2 хлопці (Яой / Дует)", desc: "Два чоловічі персонажі", en: "2boys, multiple boys, duo male" },
                 { ua: "Трійка (Threesome / МЖМ)", desc: "Три персонажі в активній взаємодії", en: "3others, threesome, group sex, multiple characters" },
                 { ua: "Гарем (Багато персонажів)", desc: "Один персонаж і багато партнерів навколо", en: "harem, multiple partners, group interaction" }
@@ -219,20 +219,20 @@ html_content = """<!DOCTYPE html>
         {
             title: "3. Раса / Вид (Фурі, Люди, Ельфи, Демони)",
             items: [
-                { ua: "Людина (Human)", desc: "Звичайна людська анатомія та обличчя", en: "(human girl, detailed face, natural skin:1.15)" },
-                { ua: "Ельфка (Elf)", desc: "Загострені вуха, витончена ельфійська краса", en: "(elf girl, long pointed ears, elegant features:1.15)" },
-                { ua: "Демон / Суккуб (Demon)", desc: "Роги, крила, хвіст і гострі ікла", en: "(demon girl, horns, bat wings, tail, sharp fangs:1.15)" },
-                { ua: "Кішка / Некі (Catgirl)", desc: "Милі котячі вушка і хвіст у дівчини", en: "(catgirl, cat ears, tail, human ears replaced:1.15)" },
-                { ua: "Фурі Кішка (Feline)", desc: "Повністю покрита шерстю котяча антропоморфна форма", en: "(furry cat, cat ears, tail, feline, detailed paws:1.15)" },
-                { ua: "Фурі Собака (Canine)", desc: "Собачі вуха, пухнастий хвіст та ніс", en: "(furry dog, canine ears, fluffy tail, canine, wet nose:1.15)" },
-                { ua: "Фурі Дракон (Dragon)", desc: "Роги, луска, хвіст і зіниці рептилії", en: "(furry dragon, horns, scales, tail, draconian, slit pupils:1.15)" },
-                { ua: "Фурі Лисиця / Кіцуне (Fox)", desc: "Пухнастий хвіст, багатохвоста лисиця", en: "(furry fox, kitsune, multi-tailed, fluffy tail, vulpine:1.15)" },
-                { ua: "Фурі Вовк (Wolf)", desc: "Дикі вуха, густе хутро, ікла", en: "(furry wolf, wild ears, thick fur, canine, sharp fangs:1.15)" },
-                { ua: "Фурі Кролик (Rabbit)", desc: "Довгі вуха та м'які щічки", en: "(furry rabbit, long bunny ears, lagomorph, soft cheeks:1.15)" },
-                { ua: "Фурі Тигр (Tiger)", desc: "Смугасте хутро, великі сильні лапи", en: "(furry tiger, striped fur, big paws, feline, muscular build:1.15)" },
-                { ua: "Фу ру Акула (Shark)", desc: "Гострі зуби, акулячий плавник", en: "(furry shark, sharp teeth, fin, shark girl, gills:1.15)" },
-                { ua: "Змія / Ламія (Snake)", desc: "Зміїний хвіст-тулуб замість ніг, луска", en: "(furry snake, lamia tail, scales, naga, coils:1.15)" },
-                { ua: "Протоген / Синт (Cyber)", desc: "Кіборг із цифровим візором або неоном", en: "(furry protogen, visor face, glowing ears, digital display screen:1.15)" }
+                { ua: "Людина (Human)", desc: "Звичайна людська анатомія та обличчя", en: "(human girl, detailed face, natural skin:1.15)", isFurry: false },
+                { ua: "Ельфка (Elf)", desc: "Загострені вуха, витончена ельфійська краса", en: "(elf girl, long pointed ears, elegant features:1.15)", isFurry: false },
+                { ua: "Демон / Суккуб (Demon)", desc: "Роги, крила, хвіст і гострі ікла", en: "(demon girl, horns, bat wings, tail, sharp fangs:1.15)", isFurry: false },
+                { ua: "Кішка / Некі (Catgirl)", desc: "Милі котячі вушка і хвіст у дівчини", en: "(catgirl, cat ears, tail, human ears replaced:1.15)", isFurry: false },
+                { ua: "Фурі Кішка (Feline)", desc: "Повністю покрита шерстю котяча антропоморфна форма", en: "(furry cat, cat ears, tail, feline, detailed paws:1.15)", isFurry: true },
+                { ua: "Фурі Собака (Canine)", desc: "Собачі вуха, пухнастий хвіст та ніс", en: "(furry dog, canine ears, fluffy tail, canine, wet nose:1.15)", isFurry: true },
+                { ua: "Фурі Дракон (Dragon)", desc: "Роги, луска, хвіст і зіниці рептилії", en: "(furry dragon, horns, scales, tail, draconian, slit pupils:1.15)", isFurry: true },
+                { ua: "Фурі Лисиця / Кіцуне (Fox)", desc: "Пухнастий хвіст, багатохвоста лисиця", en: "(furry fox, kitsune, multi-tailed, fluffy tail, vulpine:1.15)", isFurry: true },
+                { ua: "Фурі Вовк (Wolf)", desc: "Дикі вуха, густе хутро, ікла", en: "(furry wolf, wild ears, thick fur, canine, sharp fangs:1.15)", isFurry: true },
+                { ua: "Фурі Кролик (Rabbit)", desc: "Довгі вуха та м'які щічки", en: "(furry rabbit, long bunny ears, lagomorph, soft cheeks:1.15)", isFurry: true },
+                { ua: "Фурі Тигр (Tiger)", desc: "Смугасте хутро, великі сильні лапи", en: "(furry tiger, striped fur, big paws, feline, muscular build:1.15)", isFurry: true },
+                { ua: "Фурі Акула (Shark)", desc: "Гострі зуби, акулячий плавник", en: "(furry shark, sharp teeth, fin, shark girl, gills:1.15)", isFurry: true },
+                { ua: "Змія / Ламія (Snake)", desc: "Зміїний хвіст-тулуб замість ніг, луска", en: "(furry snake, lamia tail, scales, naga, coils:1.15)", isFurry: true },
+                { ua: "Протоген / Синт (Cyber)", desc: "Кіборг із цифровим візором або неоном", en: "(furry protogen, visor face, glowing ears, digital display screen:1.15)", isFurry: true }
             ]
         },
         {
@@ -243,11 +243,11 @@ html_content = """<!DOCTYPE html>
                 { ua: "Яскраво-рудий", desc: "Вогняно-руде забарвлення", en: "orange fur, red hair, vibrant markings" },
                 { ua: "Сірий / Срібний", desc: "М'який сріблястий градієнт", en: "grey fur, silver hair, soft gradient" },
                 { ua: "Коричневий / Шоколад", desc: "Теплі природні шоколадні відтінки", en: "brown fur, brown hair, natural tones" },
-                { ua: "Двоколірний контракт", desc: "Поєднання двох контрастних кольорів", en: "two-tone fur, two-tone hair, contrasting markings" },
+                { ua: "Двоколірний контраст", desc: "Поєднання двох контрастних кольорів", en: "two-tone fur, two-tone hair, contrasting markings" },
                 { ua: "Плямистий візерунок", desc: "Леопардові або плямисті візерунки", en: "spotted fur, detailed pattern, markings" },
                 { ua: "Смугастий (Тигр/Барс)", desc: "Чіткі смужки по всьому тілу", en: "striped fur, tiger markings, patterned body" },
                 { ua: "Пастельний / Рожевий", desc: "Незвичайні фентезійні пастельні кольори", en: "pastel pink fur, pastel hair, soft aesthetic colors" },
-                { ua: "Неоновий світящийся", desc: "Шерсть або волосся з лінії, що світяться в темряві", en: "glowing fur markings, neon hair highlights, biolinescent" }
+                { ua: "Неоновий світящийся", desc: "Шерсть або волосся з лініями, що світяться в темряві", en: "glowing fur markings, neon hair highlights, bioluminescent" }
             ]
         },
         {
@@ -266,7 +266,7 @@ html_content = """<!DOCTYPE html>
         {
             title: "6. Статура та Тіло",
             items: [
-                { ua: "Пишні форми (Curvy)", desc: "Широкі стегна, соковитіні ноги", en: "curvy, wide hips, thick thighs" },
+                { ua: "Пишні форми (Curvy)", desc: "Широкі стегна, соковиті ноги", en: "curvy, wide hips, thick thighs" },
                 { ua: "Атлетична / М'язиста", desc: "Рельєфний спортивний прес", en: "muscular, toned abs, athletic build, defined muscles" },
                 { ua: "Струнка / Витончена", desc: "Тендітна та ніжна фігура", en: "slender, soft body, delicate frame" },
                 { ua: "Пісочний годинник", desc: "Великі груди, тонка талія", en: "voluptuous, large breasts, wide hips, hourglass figure" },
@@ -290,7 +290,7 @@ html_content = """<!DOCTYPE html>
             title: "8. Одяг та Аксесуари",
             items: [
                 { ua: "Повністю оголений(а)", desc: "Без одягу", en: "naked, completely nude, no clothes" },
-                { ua: "Порваний одяг", desc: "Роблена тканина, що частково відкриває тіло", en: "torn clothes, ripped fabric, exposed skin" },
+                { ua: "Порваний одяг", desc: "Розірвана тканина, що частково відкриває тіло", en: "torn clothes, ripped fabric, exposed skin" },
                 { ua: "Латексний бондаж", desc: "Блискучі ремені з обляганням", en: "latex bondage, shiny straps, tight fit, reflective material" },
                 { ua: "Шкіряна портупея", desc: "Ремінці з пряжками", en: "leather harness, metal buckles, straps" },
                 { ua: "Прозора білизна / Мереживо", desc: "Тонкі прозорі елементи", en: "transparent lingerie, lace panties, delicate straps" },
@@ -306,7 +306,7 @@ html_content = """<!DOCTYPE html>
                 { ua: "Оральний секс (Мінет / Deepthroat)", desc: "Глибокий орал з поглядом вгору і слиною", en: "(blowjob, furry penis, deepthroat, saliva string, sex, look up:1.1)" },
                 { ua: "Анальний секс", desc: "Анальне проникнення, напруження", en: "(anal sex, furry, tight pucker, stretching, heavy sweating:1.1)" },
                 { ua: "Наїзниця (Зверху)", desc: "Активна позиція персонажа зверху", en: "(cowgirl position, riding furry penis, sex, bouncing, fluid dynamics:1.1)" },
-                { ua: "Стимуляція грудьми (Paizuri)", desc: "Межгрудний секс з поглядом на партнера", en: "(paizuri, furry breasts, cleavage sex, looking up, thick cum:1.1)" },
+                { ua: "Стимуляція грудьми (Paizuri)", desc: "Міжгрудний секс з поглядом на партнера", en: "(paizuri, furry breasts, cleavage sex, looking up, thick cum:1.1)" },
                 { ua: "Лапками / Стопами (Job)", desc: "Футжоб або ручна стимуляція", en: "(footjob, furry paws, sole fetish, handjob, milking shaft:1.1)" },
                 { ua: "Пестощі пальцями (Fingering)", desc: "Стимуляція пальцями, багато вологи", en: "(fingering, furry vagina, dripping wet, squirt, glistening fluids:1.1)" },
                 { ua: "Фініш всередину (Creampie)", desc: "Сім'явиверження всередину, виділення рідин", en: "(cum inside, creampie, internal cumshot, fluid leaking, belly bulge:1.1)" },
@@ -351,7 +351,7 @@ html_content = """<!DOCTYPE html>
                 { ua: "Пентхаус із панорамою", desc: "Вогні нічного міста на фоні", en: "(luxury penthouse, floor-to-ceiling windows, city lights bokeh, soft interior glow:0.9)" },
                 { ua: "Гаряче джерело (Онсен)", desc: "Пара, скелі, природа", en: "(onsen, hot spring, steam, rocks, outdoor bath, falling leaves, mist:0.9)" },
                 { ua: "Шкільний клас", desc: "Порожні парти, світло з вікна", en: "(classroom, empty desks, chalk board, dramatic window light, dust motes:0.9)" },
-                { ua: "Космічний корабль / Лабораторія", desc: "Неонові панелі, трубки", en: "(sci-fi laboratory, control panels, glowing blue wires, tubes, reflections:0.9)" },
+                { ua: "Космічний корабель / Лабораторія", desc: "Неонові панелі, трубки", en: "(sci-fi laboratory, control panels, glowing blue wires, tubes, reflections:0.9)" },
                 { ua: "Відкритий балкон вночі", desc: "Нічне небо і вітер", en: "(balcony, night sky, city lights background, wind blowing, cinematic:0.9)" },
                 { ua: "Розкішний тронний зал", desc: "Мармур, червоні килими, золото", en: "(throne room, grand palace, marble pillars, red carpet, dramatic lighting:0.9)" }
             ]
@@ -389,7 +389,12 @@ html_content = """<!DOCTYPE html>
                         selected.delete(key);
                         card.classList.remove('active');
                     } else {
-                        selected.set(key, { order: catIdx * 100 + itemIdx, en: item.en });
+                        selected.set(key, {
+                            order: catIdx * 100 + itemIdx,
+                            en: item.en,
+                            catIdx: catIdx,
+                            isFurry: item.isFurry
+                        });
                         card.classList.add('active');
                     }
                     updatePrompt();
@@ -403,14 +408,35 @@ html_content = """<!DOCTYPE html>
     }
 
     function updatePrompt() {
-        const header = "(score_9, score_8_up, score_7_up, score_6_up:1.3), source_furry, source_anime, rating_explicit";
-        const sorted = Array.from(selected.values())
-            .sort((a, b) => a.order - b.order)
-            .map(x => x.en);
+        const items = Array.from(selected.values()).sort((a, b) => a.order - b.order);
 
-        document.getElementById('output').value = sorted.length > 0
-            ? `${header}, ${sorted.join(', ')}`
-            : '';
+        if (items.length === 0) {
+            document.getElementById('output').value = '';
+            return;
+        }
+
+        // Перевіряємо, чи обрано хоча б одну фурі-расу у категорії "3. Раса / Вид" (catIdx === 2)
+        const hasFurryRace = items.some(x => x.catIdx === 2 && x.isFurry === true);
+
+        let rawText = items.map(x => x.en).join(', ');
+
+        if (!hasFurryRace) {
+            // Прибираємо слово "furry" з тегів дій, кольорів (fur -> hair) та анатомії, якщо обрано людину/ельфа/демона
+            rawText = rawText
+                .replace(/\bfurry\s+vagina\b/gi, 'vagina')
+                .replace(/\bfurry\s+penis\b/gi, 'penis')
+                .replace(/\bfurry\s+breasts\b/gi, 'breasts')
+                .replace(/\bfurry\s+sex\b/gi, 'sex')
+                .replace(/\bfurry\s+paws\b/gi, 'feet')
+                .replace(/,\s*furry\b/gi, '')
+                .replace(/\b(white|black|orange|grey|brown|two-tone|spotted|striped|pastel pink|glowing)\s+fur\b/gi, '$1 hair')
+                .replace(/\bfur\s+markings\b/gi, 'skin markings');
+        }
+
+        const sourceTag = hasFurryRace ? 'source_furry, ' : '';
+        const header = `(score_9, score_8_up, score_7_up, score_6_up:1.3), ${sourceTag}source_anime, rating_explicit`;
+
+        document.getElementById('output').value = `${header}, ${rawText}`;
     }
 
     function clearAll() {
@@ -423,8 +449,14 @@ html_content = """<!DOCTYPE html>
         clearAll();
         data.forEach((cat, catIdx) => {
             const itemIdx = Math.floor(Math.random() * cat.items.length);
+            const item = cat.items[itemIdx];
             const key = `${catIdx}-${itemIdx}`;
-            selected.set(key, { order: catIdx * 100 + itemIdx, en: cat.items[itemIdx].en });
+            selected.set(key, {
+                order: catIdx * 100 + itemIdx,
+                en: item.en,
+                catIdx: catIdx,
+                isFurry: item.isFurry
+            });
             const card = document.querySelector(`.tag-card[data-key="${key}"]`);
             if (card) card.classList.add('active');
         });
@@ -446,8 +478,3 @@ html_content = """<!DOCTYPE html>
 
 </body>
 </html>
-"""
-
-with open("promt_castom.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("Expanded promt_castom.html successfully.")
