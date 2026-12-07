@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Конструктор Промптів</title>
+    <title>Конструктор Промптів — Максимальна версія</title>
     <style>
         :root {
             --bg: #121318;
@@ -195,169 +195,165 @@
         {
             title: "1. Стиль та Якість",
             items: [
-                {
-                    ua: "Деталізований хентай-арт",
-                    desc: "Базовий високий рівень опрацювання аніме-ілюстрації",
-                    en: "(Hentai, detailed hentai art, masterpiece, best quality, very aesthetic:1.25)"
-                },
-                {
-                    ua: "Цифрова ілюстрація з різким фокусом",
-                    desc: "Чіткі лінії та висока деталізація дрібних елементів",
-                    en: "(Anime hentai, digital illustration, sharp focus, intricate details:1.25)"
-                },
-                {
-                    ua: "Цел-шейдинг і чистий контур",
-                    desc: "Класичний аніме-покрас із чіткими межами тіней і яскравими кольорами",
-                    en: "(2D hentai, vibrant colors, cel shading, clean lines, highres, absurdres:1.25)"
-                },
-                {
-                    ua: "Мальовничий стиль та об'ємне світло",
-                    desc: "М'які переходи тіней та атмосферні промені світла",
-                    en: "(painterly style, soft lighting, dynamic shading, masterpiece, volumetric lighting:1.25)"
-                },
-                {
-                    ua: "Ретро-аніме 90-х",
-                    desc: "Естетика старих аніме з легкою зернистістю плівки",
-                    en: "(retro anime style, 90s aesthetic, cel shading, analog film grain:1.25)"
-                },
-                {
-                    ua: "Глянцевий фініш та відблиски",
-                    desc: "Глибокі тіні та реалістичні віддзеркалення на шкірі й матеріалах",
-                    en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)"
-                }
+                { ua: "Деталізований хентай-арт", desc: "Високий рівень опрацювання ілюстрації", en: "(Hentai, detailed hentai art, masterpiece, best quality, very aesthetic:1.25)" },
+                { ua: "Цифрова ілюстрація", desc: "Чіткі лінії та висока деталізація", en: "(Anime hentai, digital illustration, sharp focus, intricate details:1.25)" },
+                { ua: "Цел-шейдинг і чистий контур", desc: "Класичний стиль з чіткими межами тіней", en: "(2D hentai, vibrant colors, cel shading, clean lines, highres, absurdres:1.25)" },
+                { ua: "Мальовничий стиль та світло", desc: "М'які переходи та атмосферні промені", en: "(painterly style, soft lighting, dynamic shading, masterpiece, volumetric lighting:1.25)" },
+                { ua: "Ретро-аніме 90-х", desc: "Естетика старих аніме з зернистістю плівки", en: "(retro anime style, 90s aesthetic, cel shading, analog film grain:1.25)" },
+                { ua: "Глянцевий фініш та відблиски", desc: "Реалістичні віддзеркалення та контраст", en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)" }
             ]
         },
         {
-            title: "2. Персонажі в кадрі",
+            title: "2. Кількість та Склад Персонажів",
             items: [
-                { ua: "1 дівчина (Соло)", desc: "Один жіночий персонаж у центрі уваги", en: "1girl, solo" },
-                { ua: "2 дівчини (Дует)", desc: "Два жіночі персонажі разом", en: "2girls, multiple girls, duo" },
-                { ua: "Дівчина і хлопець (Дует)", desc: "Парна сцена між чоловіком і жінкою", en: "1girl and 1boy, duo, mixed species" },
-                { ua: "Футанарі (Соло)", desc: "Жіночий персонаж із чоловічими геніталіями", en: "futanari, intersex, solo" },
-                { ua: "1 хлопець (Соло)", desc: "Один чоловічий персонаж", en: "1boy, solo male" }
+                { ua: "1 дівчина (Соло)", desc: "Один жіночий персонаж", en: "1girl, solo" },
+                { ua: "1 хлопець (Соло)", desc: "Один чоловічий персонаж", en: "1boy, solo male" },
+                { ua: "Футанарі / Інтерсекс", desc: "Жіночий персонаж із чоловічими геніталіями", en: "futanari, intersex, solo" },
+                { ua: "2 дівчини (Юрі / Дует)", desc: "Два жіночі персонажі разом", en: "2girls, multiple girls, duo" },
+                { ua: "Дівчина і хлопець (Пара)", desc: "Класична змішана пара", en: "1girl and 1boy, duo, mixed species" },
+                { ua: "2 хлопці (Яой / Дует)", desc: "Два чоловічі персонажі", en: "2boys, multiple boys, duo male" },
+                { ua: "Трійка (Threesome / МЖМ)", desc: "Три персонажі в активній взаємодії", en: "3others, threesome, group sex, multiple characters" },
+                { ua: "Гарем (Багато персонажів)", desc: "Один персонаж і багато партнерів навколо", en: "harem, multiple partners, group interaction" }
             ]
         },
         {
-            title: "3. Раса / Вид",
+            title: "3. Раса / Вид (Фурі, Люди, Ельфи, Демони)",
             items: [
-                { ua: "Кішка (Feline)", desc: "Котячі вуха, хвіст та деталізовані лапки", en: "(furry cat, cat ears, tail, feline, detailed paws:1.15)" },
-                { ua: "Собака (Canine)", desc: "Собачі вуха, пухнастий хвіст та мокрий ніс", en: "(furry dog, canine ears, fluffy tail, canine, wet nose:1.15)" },
-                { ua: "Дракон (Dragon)", desc: "Роги, луска, хвіст і вертикальні зіниці", en: "(furry dragon, horns, scales, tail, draconian, slit pupils:1.15)" },
-                { ua: "Лисиця / Кіцуне (Fox)", desc: "Пухнастий хвіст і витягнута мордочка", en: "(furry fox, kitsune, multi-tailed, fluffy tail, vulpine, sharp muzzle:1.15)" },
-                { ua: "Вовк (Wolf)", desc: "Дикі вуха, густе хутро та гострі ікла", en: "(furry wolf, wild ears, thick fur, canine, sharp fangs:1.15)" },
-                { ua: "Кролик (Rabbit)", desc: "Довгі вуха та м'які щічки", en: "(furry rabbit, long bunny ears, lagomorph, soft cheeks:1.15)" },
-                { ua: "Тигр (Tiger)", desc: "Смугасте хутро, великі лапи та атлетичність", en: "(furry tiger, striped fur, big paws, feline, muscular build:1.15)" },
-                { ua: "Акула (Shark)", desc: "Гострі зуби, плавник і зябра", en: "(furry shark, sharp teeth, fin, shark girl, gills:1.15)" },
-                { ua: "Олень (Deer)", desc: "Гіллясті роги та ніжний погляд", en: "(furry deer, antlers, gentle eyes, cervid, soft fur:1.15)" },
-                { ua: "Кажан (Bat)", desc: "Шкірясті крила, ікла та великі вуха", en: "(furry bat, leathery wings, fangs, chiropteran, large ears:1.15)" },
-                { ua: "Кінь (Horse)", desc: "Кінські вуха та густа грива", en: "(furry horse, equine ears, mane, equine, strong jaw:1.15)" },
-                { ua: "Ящірка (Lizard)", desc: "Рептильна луска та вертикальні зіниці", en: "(furry lizard, scales, slit pupils, reptilian, tail:1.15)" },
-                { ua: "Змія / Ламія (Snake)", desc: "Довгий зміїний хвіст замість ніг і луска", en: "(furry snake, lamia tail, scales, naga, coils:1.15)" },
-                { ua: "Єнот (Raccoon)", desc: "Смугастий хвіст і темна «маска» навколо очей", en: "(furry raccoon, ringed tail, mask, procyonid, fluffy cheeks:1.15)" },
-                { ua: "Гієна (Hyena)", desc: "Плямисте хутро, великі округлі вуха", en: "(furry hyena, spotted fur, big ears, hyaenid, powerful build:1.15)" },
-                { ua: "Пантера (Panther)", desc: "Гладке чорне глянцеве хутро і жовті очі", en: "(furry panther, sleek black glossy fur, yellow eyes, feline:1.15)" },
-                { ua: "Червона панда", desc: "Пухнастий смугастий хвіст та округлі вушка", en: "(furry red panda, fluffy striped tail, rounded ears:1.15)" },
-                { ua: "Синт (Synth)", desc: "Кібернетична рептилія з неоновими лініями", en: "(furry synth, robotic parts, glowing lines, cybernetic enhancements:1.15)" },
-                { ua: "Протоген (Protogen)", desc: "Кіборг із цифровим візором замість обличчя", en: "(furry protogen, visor face, glowing ears, digital display screen:1.15)" }
+                { ua: "Людина (Human)", desc: "Звичайна людська анатомія та обличчя", en: "(human girl, detailed face, natural skin:1.15)" },
+                { ua: "Ельфка (Elf)", desc: "Загострені вуха, витончена ельфійська краса", en: "(elf girl, long pointed ears, elegant features:1.15)" },
+                { ua: "Демон / Суккуб (Demon)", desc: "Роги, крила, хвіст і гострі ікла", en: "(demon girl, horns, bat wings, tail, sharp fangs:1.15)" },
+                { ua: "Кішка / Некі (Catgirl)", desc: "Милі котячі вушка і хвіст у дівчини", en: "(catgirl, cat ears, tail, human ears replaced:1.15)" },
+                { ua: "Фурі Кішка (Feline)", desc: "Повністю покрита шерстю котяча антропоморфна форма", en: "(furry cat, cat ears, tail, feline, detailed paws:1.15)" },
+                { ua: "Фурі Собака (Canine)", desc: "Собачі вуха, пухнастий хвіст та ніс", en: "(furry dog, canine ears, fluffy tail, canine, wet nose:1.15)" },
+                { ua: "Фурі Дракон (Dragon)", desc: "Роги, луска, хвіст і зіниці рептилії", en: "(furry dragon, horns, scales, tail, draconian, slit pupils:1.15)" },
+                { ua: "Фурі Лисиця / Кіцуне (Fox)", desc: "Пухнастий хвіст, багатохвоста лисиця", en: "(furry fox, kitsune, multi-tailed, fluffy tail, vulpine:1.15)" },
+                { ua: "Фурі Вовк (Wolf)", desc: "Дикі вуха, густе хутро, ікла", en: "(furry wolf, wild ears, thick fur, canine, sharp fangs:1.15)" },
+                { ua: "Фурі Кролик (Rabbit)", desc: "Довгі вуха та м'які щічки", en: "(furry rabbit, long bunny ears, lagomorph, soft cheeks:1.15)" },
+                { ua: "Фурі Тигр (Tiger)", desc: "Смугасте хутро, великі сильні лапи", en: "(furry tiger, striped fur, big paws, feline, muscular build:1.15)" },
+                { ua: "Фу ру Акула (Shark)", desc: "Гострі зуби, акулячий плавник", en: "(furry shark, sharp teeth, fin, shark girl, gills:1.15)" },
+                { ua: "Змія / Ламія (Snake)", desc: "Зміїний хвіст-тулуб замість ніг, луска", en: "(furry snake, lamia tail, scales, naga, coils:1.15)" },
+                { ua: "Протоген / Синт (Cyber)", desc: "Кіборг із цифровим візором або неоном", en: "(furry protogen, visor face, glowing ears, digital display screen:1.15)" }
             ]
         },
         {
-            title: "4. Хутро та Текстура",
+            title: "4. Кольори Хутра / Волосся та Текстура",
             items: [
-                { ua: "Біле хутро", desc: "Чиста світла шерсть", en: "white fur, clean texture" },
-                { ua: "Чорне хутро", desc: "Гладке темне забарвлення", en: "black fur, sleek texture" },
-                { ua: "Руде / Помаранчеве", desc: "Яскраве руде хутро з відмітинами", en: "orange fur, vibrant markings" },
-                { ua: "Сіре хутро", desc: "М'який сірий градієнт", en: "grey fur, soft gradient" },
-                { ua: "Коричневе хутро", desc: "Природні теплі відтінки", en: "brown fur, natural tones" },
-                { ua: "Двоколірне хутро", desc: "Контрастне поєднання двох кольорів", en: "two-tone fur, contrasting markings" },
-                { ua: "Плямисте хутро", desc: "Деталізований візерунок із плям", en: "spotted fur, detailed pattern" },
-                { ua: "Смугасте хутро", desc: "Тигрові смужки по тілу", en: "striped fur, tiger markings" },
-                { ua: "Глянцеве / Мокре хутро", desc: "Блискуча волога текстура шерсті", en: "sleek glossy fur, wet fur texture" },
-                { ua: "Пухнасте хутро", desc: "Об'ємна м'яка шерсть високої деталізації", en: "fluffy fur, soft volume, high detail" }
+                { ua: "Білий колір", desc: "Чиста біла шерсть або волосся", en: "white fur, white hair, clean texture" },
+                { ua: "Чорний глянцевий", desc: "Гладка темна шерсть з блиском", en: "black fur, black hair, sleek texture, glossy" },
+                { ua: "Яскраво-рудий", desc: "Вогняно-руде забарвлення", en: "orange fur, red hair, vibrant markings" },
+                { ua: "Сірий / Срібний", desc: "М'який сріблястий градієнт", en: "grey fur, silver hair, soft gradient" },
+                { ua: "Коричневий / Шоколад", desc: "Теплі природні шоколадні відтінки", en: "brown fur, brown hair, natural tones" },
+                { ua: "Двоколірний контракт", desc: "Поєднання двох контрастних кольорів", en: "two-tone fur, two-tone hair, contrasting markings" },
+                { ua: "Плямистий візерунок", desc: "Леопардові або плямисті візерунки", en: "spotted fur, detailed pattern, markings" },
+                { ua: "Смугастий (Тигр/Барс)", desc: "Чіткі смужки по всьому тілу", en: "striped fur, tiger markings, patterned body" },
+                { ua: "Пастельний / Рожевий", desc: "Незвичайні фентезійні пастельні кольори", en: "pastel pink fur, pastel hair, soft aesthetic colors" },
+                { ua: "Неоновий світящийся", desc: "Шерсть або волосся з лінії, що світяться в темряві", en: "glowing fur markings, neon hair highlights, biolinescent" }
             ]
         },
         {
-            title: "5. Очі",
+            title: "5. Очі та Погляд",
             items: [
                 { ua: "Блакитні очі", desc: "Деталізована блакитна райдужка", en: "blue eyes, detailed iris" },
                 { ua: "Зелені очі", desc: "Виразний зелений погляд", en: "green eyes, expressive gaze" },
-                { ua: "Жовті очі", desc: "Яскраві очі з легким світінням", en: "yellow eyes, glowing rim" },
-                { ua: "Бурштинові очі", desc: "Насичений медово-золотий колір", en: "amber eyes, sharp pupils" },
-                { ua: "Фіолетові очі", desc: "Глибокий фіолетовий відтінок", en: "purple eyes, deep gaze" },
+                { ua: "Жовті / Бурштинові", desc: "Яскраві хижі золоті очі", en: "yellow eyes, amber iris, sharp pupils" },
+                { ua: "Фіолетові / Пурпурові", desc: "Глибокий містичний колір", en: "purple eyes, deep gaze" },
                 { ua: "Гетерохромія", desc: "Очі різного кольору", en: "heterochromia, unique eyes" },
-                { ua: "Вертикальні зіниці", desc: "Хижі котячі/рептильні зіниці", en: "slit pupils, intense look" },
-                { ua: "Очі, що світяться", desc: "Ефект світіння очей у темряві", en: "glowing eyes, light emission" },
-                { ua: "Зіниці-сердечка", desc: "Вираз сильного збудження та ейфорії", en: "heart-shaped pupils, ecstasy eyes" }
+                { ua: "Вертикальні зіниці", desc: "Хижі зіниці дракона чи кішки", en: "slit pupils, intense look" },
+                { ua: "Світяться в темряві", desc: "Ефект світлових очей", en: "glowing eyes, light emission" },
+                { ua: "Зіниці-сердечка", desc: "Ознака найвищої ейфорії та збудження", en: "heart-shaped pupils, ecstasy eyes" }
             ]
         },
         {
-            title: "6. Статура",
+            title: "6. Статура та Тіло",
             items: [
-                { ua: "Пишні форми (Curvy)", desc: "Широкі стегна та соковиті ноги", en: "curvy, wide hips, thick thighs" },
-                { ua: "Атлетична / М'язиста", desc: "Рельєфний прес і підтягнуте тіло", en: "muscular, toned abs, athletic build, defined muscles" },
-                { ua: "Струнка / Витончена", desc: "Тендітна, делікатна фігура", en: "slender, soft body, delicate frame" },
-                { ua: "Пісочний годинник", desc: "Великі груди, тонка талія, широкі стегна", en: "voluptuous, large breasts, wide hips, hourglass figure" }
+                { ua: "Пишні форми (Curvy)", desc: "Широкі стегна, соковитіні ноги", en: "curvy, wide hips, thick thighs" },
+                { ua: "Атлетична / М'язиста", desc: "Рельєфний спортивний прес", en: "muscular, toned abs, athletic build, defined muscles" },
+                { ua: "Струнка / Витончена", desc: "Тендітна та ніжна фігура", en: "slender, soft body, delicate frame" },
+                { ua: "Пісочний годинник", desc: "Великі груди, тонка талія", en: "voluptuous, large breasts, wide hips, hourglass figure" },
+                { ua: "М'яка / «Chubby»", desc: "Апетитні м'які округлості тіла", en: "chubby, soft belly, thick body, plump" }
             ]
         },
         {
-            title: "7. Одяг та Аксесуари",
+            title: "7. Деталізовані Пози та Ракурси",
             items: [
-                { ua: "Повністю оголений(а)", desc: "Без жодного одягу", en: "naked, completely nude, no clothes" },
-                { ua: "Порваний одяг", desc: "Розірвана тканина, що оголює тіло", en: "torn clothes, ripped fabric, exposed skin" },
-                { ua: "Латексний бондаж", desc: "Блискучі ремені, що щільно облягають тіло", en: "latex bondage, shiny straps, tight fit, reflective material" },
-                { ua: "Шкіряна портупея", desc: "Ремінці з металевими пряжками", en: "leather harness, metal buckles, straps" },
-                { ua: "Прозора білизна", desc: "Мереживо та делікатні ремінці", en: "transparent lingerie, lace panties, delicate straps" },
-                { ua: "Панчохи в сіточку", desc: "Тіло голе, лише колготки/панчохи в сітку", en: "fishnet stockings, naked under, tight mesh" },
-                { ua: "Нашийник і повідець", desc: "Нашийник із металевим кільцем", en: "collar and leash, metal ring, heavy choker" },
-                { ua: "Фартух покоївки", desc: "Лише мереживний фартух на голе тіло", en: "maid apron, naked under, frills" },
-                { ua: "Мікро-бікіні", desc: "Купальник на тонких зав'язках", en: "micro bikini, thin strings, tan lines" }
+                { ua: "Зігнута спина (Арка)", desc: "Вигнутий хребет, напруження тіла", en: "arching back, spine curve, tense muscles" },
+                { ua: "Розсунуті ноги (Крупний план)", desc: "Демонстрація пози з розведеними ногами зблизька", en: "spread legs, spread pussy, close-up view, exposed anatomy" },
+                { ua: "На четвереньках (Doggy ракурс)", desc: "Класична поза ззаду з акцентом на стегна", en: "on all fours, doggy style pose, rear view, hips up" },
+                { ua: "Лежачи на животі (Прогин)", desc: "Обличчям вниз, стегна підняті", en: "lying on stomach, ass up, face down ass up pose" },
+                { ua: "Сидіння на колінах (Обхват)", desc: "Поза верхи або обіймаючи ногами партнера", en: "straddling, wrapping legs around partner, kneeling close" },
+                { ua: "Підняті ноги вгору", desc: "Ноги закинуті вгору під час процесу", en: "legs up, legs over shoulders, extreme flexibility" },
+                { ua: "Лежачи на спині (Зігнуті коліна)", desc: "Класична розслаблена або активна поза знизу", en: "lying on back, bent knees, missionary angle" },
+                { ua: "Вигин у повітрі / Підвішування", desc: "Динамічна поза у повітрі або на вазі", en: "suspended, mid-air pose, dynamic action angle" }
             ]
         },
         {
-            title: "8. Дія та Поза",
+            title: "8. Одяг та Аксесуари",
             items: [
-                { ua: "Проникнення (Вагінальний секс)", desc: "Класичний статевий акт із деталізацією", en: "(furry vagina, sex, penetration, fluid leaking:1.1)" },
-                { ua: "Мінет (Blowjob / Deepthroat)", desc: "Оральний секс із поглядом вгору", en: "(blowjob, furry penis, deepthroat, saliva string, sex, look up:1.1)" },
-                { ua: "Поза ззаду (Doggy style)", desc: "Глибоке проникнення з вигнутою спиною", en: "(doggy style, furry sex, deep penetration, sweat, arching back:1.1)" },
-                { ua: "Місіонерська поза", desc: "Обличчям до обличчя, зоровий контакт і поцілунки", en: "(missionary position, furry sex, eye contact, kissing, chest to chest:1.1)" },
-                { ua: "Наїзниця (Cowgirl)", desc: "Персонаж зверху в динамічному русі", en: "(cowgirl position, riding furry penis, sex, bouncing, fluid dynamics:1.1)" },
-                { ua: "Грудьми (Paizuri)", desc: "Стимуляція грудьми з поглядом угору", en: "(paizuri, furry breasts, cleavage sex, looking up, thick cum:1.1)" },
-                { ua: "Лапками (Footjob)", desc: "Стимуляція ступнями / подушечками лап", en: "(footjob, furry paws, sole fetish, sex, playful expression:1.1)" },
-                { ua: "Рукою (Handjob)", desc: "Мастурбація партнера рукою", en: "(handjob, milking furry penis, sticky pre-cum, pulsing shaft:1.1)" },
-                { ua: "Анальний секс", desc: "Анальне проникнення", en: "(anal sex, furry, tight pucker, stretching, heavy sweating:1.1)" },
+                { ua: "Повністю оголений(а)", desc: "Без одягу", en: "naked, completely nude, no clothes" },
+                { ua: "Порваний одяг", desc: "Роблена тканина, що частково відкриває тіло", en: "torn clothes, ripped fabric, exposed skin" },
+                { ua: "Латексний бондаж", desc: "Блискучі ремені з обляганням", en: "latex bondage, shiny straps, tight fit, reflective material" },
+                { ua: "Шкіряна портупея", desc: "Ремінці з пряжками", en: "leather harness, metal buckles, straps" },
+                { ua: "Прозора білизна / Мереживо", desc: "Тонкі прозорі елементи", en: "transparent lingerie, lace panties, delicate straps" },
+                { ua: "Панчохи в сіточку", desc: "Панчохи та сітчастий одяг", en: "fishnet stockings, naked under, tight mesh" },
+                { ua: "Нашийник і повідець", desc: "Масивний нашийник з кільцем", en: "collar and leash, metal ring, heavy choker" },
+                { ua: "Фартух покоївки", desc: "Лише фартух на голе тіло", en: "maid apron, naked under, frills" }
+            ]
+        },
+        {
+            title: "9. Дія та Сексуальні Акти",
+            items: [
+                { ua: "Вагінальне проникнення", desc: "Класичний акт із деталізацією рідин", en: "(furry vagina, sex, penetration, fluid leaking:1.1)" },
+                { ua: "Оральний секс (Мінет / Deepthroat)", desc: "Глибокий орал з поглядом вгору і слиною", en: "(blowjob, furry penis, deepthroat, saliva string, sex, look up:1.1)" },
+                { ua: "Анальний секс", desc: "Анальне проникнення, напруження", en: "(anal sex, furry, tight pucker, stretching, heavy sweating:1.1)" },
+                { ua: "Наїзниця (Зверху)", desc: "Активна позиція персонажа зверху", en: "(cowgirl position, riding furry penis, sex, bouncing, fluid dynamics:1.1)" },
+                { ua: "Стимуляція грудьми (Paizuri)", desc: "Межгрудний секс з поглядом на партнера", en: "(paizuri, furry breasts, cleavage sex, looking up, thick cum:1.1)" },
+                { ua: "Лапками / Стопами (Job)", desc: "Футжоб або ручна стимуляція", en: "(footjob, furry paws, sole fetish, handjob, milking shaft:1.1)" },
                 { ua: "Пестощі пальцями (Fingering)", desc: "Стимуляція пальцями, багато вологи", en: "(fingering, furry vagina, dripping wet, squirt, glistening fluids:1.1)" },
-                { ua: "Розсунуті ноги (Крупний план)", desc: "Демонстрація анатомії зблизька", en: "(spread legs, show furry vagina, spreading pussy, close-up, detailed anatomy:1.1)" },
-                { ua: "Фініш всередину (Creampie)", desc: "Сім'явиверження всередину", en: "(cum inside, creampie, internal cumshot, fluid leaking, belly bulge:1.1)" },
-                { ua: "На обличчя (Facial)", desc: "Сім'явиверження на обличчя з відкритим ротом", en: "(facial, cum on face, sticky cum, open mouth, closed eyes:1.1)" },
-                { ua: "Жорсткий секс (Rough)", desc: "Укуси, подряпини, піт і важке дихання", en: "(rough sex, biting, scratching, marks on skin, heavy sweat, deep panting:1.1)" },
-                { ua: "Шльопання (Spanking)", desc: "Почервоніла шкіра та збентеження", en: "(spanking, ass smacking, flushed skin, heavy blushing:1.1)" }
+                { ua: "Фініш всередину (Creampie)", desc: "Сім'явиверження всередину, виділення рідин", en: "(cum inside, creampie, internal cumshot, fluid leaking, belly bulge:1.1)" },
+                { ua: "На обличчя (Facial)", desc: "Сім'явиверження на обличчя", en: "(facial, cum on face, sticky cum, open mouth, closed eyes:1.1)" }
             ]
         },
         {
-            title: "9. Емоції, Ракурс та Світло",
+            title: "10. Специфічні Фетиші та Акти",
             items: [
-                { ua: "Сильний рум'янець", desc: "Збентежений, сором'язливий вираз обличчя", en: "blushing, heavy blushing, shy expression, soft embarrassment" },
-                { ua: "Ахегао (Ahegao)", desc: "Закочені очі, висунутий язик і слина", en: "ahegao, rolling eyes, tongue out, saliva string, drooling, total pleasure" },
-                { ua: "Погляд у камеру", desc: "Прямий спокусливий погляд і посмішка", en: "looking at viewer, direct gaze, seductive smile, winking, confident" },
-                { ua: "Вид ззаду (Динамічний кут)", desc: "Ракурс зі спини з ефектною композицією", en: "from behind, dynamic angle, dramatic composition, foreshortening" },
-                { ua: "Від першої особи (POV)", desc: "Погляд зверху вниз очима партнера", en: "pov, first-person view, looking down, immersive angle, intimate perspective" },
-                { ua: "Крупний план обличчя", desc: "Фокус на очах, краплях поту та емоціях", en: "close-up, face focus, sweat drops, detailed eyes, intense emotion, micro details" },
-                { ua: "Драматичне контрове світло", desc: "Глибокі тіні та світловий контур навколо тіла", en: "dramatic lighting, rim lighting, deep shadows, cinematic contrast, subsurface scattering" },
-                { ua: "Сльози задоволення", desc: "Відкритий рот, важке дихання і вигнута спина", en: "crying from pleasure, tearful eyes, open mouth, panting, arched back, shivers" }
+                { ua: "Вібратор / Секс-іграшки", desc: "Використання іграшок та пробок", en: "(sex toys, vibrator, butt plug, dual penetration, buzzing toy:1.1)" },
+                { ua: "Взаємодія з власним хвостом", desc: "Самозадоволення за допомогою хвоста", en: "(tail insertion, self-cest, tail play, masturbation with tail:1.1)" },
+                { ua: "Макро / Гігантизм", desc: "Гігантські масштаби та розміри", en: "(macro, giant size disparity, giant penis, massive scale:1.1)" },
+                { ua: "Мікро / Мініатюрність", desc: "Мініатюрний партнер у масштабній сцені", en: "(micro, miniature, tiny partner, scale disparity:1.1)" },
+                { ua: "Лактація / Молоко", desc: "Виділення молока з грудей", en: "(lactation, breast milk, milky leakage, dripping breasts:1.1)" },
+                { ua: "Вагітність / Животик", desc: "Округлий живіт від наповнення чи вагітності", en: "(pregnancy, belly bulge, creampie belly, pregnant character:1.1)" },
+                { ua: "Зв'язування / Шібарі", desc: "Мотузкове зв'язування тіла", en: "(shibari, rope bondage, tied arms, suspended bondage:1.1)" },
+                { ua: "Намордник / Кляп", desc: "Аксесуари на обличчі та мордочці", en: "(muzzle, leather mask, gag, leather gear:1.1)" },
+                { ua: "Домінування та Підпорядкування", desc: "Захоплення за нашийник, коліна", en: "(domination, submission, collar grab, forced kneeling, master and pet:1.1)" },
+                { ua: "Піт, слина та рідини", desc: "Максимальна вологість шкіри та тіла", en: "(heavy sweat, glistening skin, drooling, stringy saliva, body fluids:1.1)" },
+                { ua: "Фетиш лап / подушечок", desc: "Фокус на лапах та пальцях", en: "(paw fetish, paw pads, sole focus, tickling paws, toe beans:1.1)" }
             ]
         },
         {
-            title: "10. Локація",
+            title: "11. Емоції та Ракурси",
             items: [
-                { ua: "Спальня (Місячне світло)", desc: "Зім'яті простирадла та світло з вікна", en: "(bedroom, messy bed, rumpled bedsheets, moonlight through window, cozy lighting:0.9)" },
-                { ua: "Нічний магічний ліс", desc: "Світлячки, гриби, що світяться, і дерева", en: "(forest, night, glowing mushrooms, mystical trees, fireflies, volumetric light:0.9)" },
-                { ua: "Душова / Ванна кімната", desc: "Пара, кахель та краплі води на тілі", en: "(bathroom, steamy shower, tiled walls, water drops, mist, condensation:0.9)" },
-                { ua: "Підземелля / Данж", desc: "Кам'яні стіни, ланцюги та світло смолоскипів", en: "(dungeon, stone walls, chains, shackles, dark atmosphere, torch light:0.9)" },
-                { ua: "Пентхаус із панорамними вікнами", desc: "Вогні нічного міста на фоні", en: "(luxury penthouse, floor-to-ceiling windows, city lights bokeh, soft interior glow:0.9)" },
-                { ua: "Гаряче джерело (Онсен)", desc: "Купальня на відкритому повітрі, пара і каміння", en: "(onsen, hot spring, steam, rocks, outdoor bath, falling leaves, mist:0.9)" },
-                { ua: "Шкільний клас", desc: "Порожні парти, дошка та денне світло з вікон", en: "(classroom, empty desks, chalk board, dramatic window light, dust motes:0.9)" },
-                { ua: "Балкон вночі", desc: "Нічне небо, вогні міста та вітер у хутрі", en: "(balcony, night sky, city lights background, wind blowing fur, cinematic:0.9)" },
-                { ua: "Науково-фантастична лабораторія", desc: "Панелі керування, трубки та синє неонове світло", en: "(sci-fi laboratory, control panels, glowing blue wires, tubes, reflections:0.9)" }
+                { ua: "Сильний рум'янець", desc: "Збентежений емоційний вираз обличчя", en: "blushing, heavy blushing, shy expression, soft embarrassment" },
+                { ua: "Ахегао (Екстаз)", desc: "Закочені очі, висунутий язик, слина", en: "ahegao, rolling eyes, tongue out, saliva string, drooling, total pleasure" },
+                { ua: "Погляд у камеру", desc: "Прямий спокусливий погляд", en: "looking at viewer, direct gaze, seductive smile, winking, confident" },
+                { ua: "Вид ззаду (Динаміка)", desc: "Красивий ракурс з тилу", en: "from behind, dynamic angle, dramatic composition, foreshortening" },
+                { ua: "Від першої особи (POV)", desc: "Погляд зверху очима партнера", en: "pov, first-person view, looking down, immersive angle, intimate perspective" },
+                { ua: "Крупний план обличчя", desc: "Фокус на емоціях та поті", en: "close-up, face focus, sweat drops, detailed eyes, intense emotion" },
+                { ua: "Сльози задоволення", desc: "Емоційне розвантаження, каяття чи ейфорія", en: "crying from pleasure, tearful eyes, open mouth, panting, arched back" }
+            ]
+        },
+        {
+            title: "12. Локації та Оточення",
+            items: [
+                { ua: "Спальня (Місячне світло)", desc: "Зім'яті простирадла біля вікна", en: "(bedroom, messy bed, rumpled bedsheets, moonlight through window, cozy lighting:0.9)" },
+                { ua: "Нічний магічний ліс", desc: "Світлячки, містичні дерева", en: "(forest, night, glowing mushrooms, mystical trees, fireflies, volumetric light:0.9)" },
+                { ua: "Душова / Ванна кімната", desc: "Пара, кахель, краплі води", en: "(bathroom, steamy shower, tiled walls, water drops, mist, condensation:0.9)" },
+                { ua: "Підземелля / Данж", desc: "Камінь, ланцюги, факели", en: "(dungeon, stone walls, chains, shackles, dark atmosphere, torch light:0.9)" },
+                { ua: "Пентхаус із панорамою", desc: "Вогні нічного міста на фоні", en: "(luxury penthouse, floor-to-ceiling windows, city lights bokeh, soft interior glow:0.9)" },
+                { ua: "Гаряче джерело (Онсен)", desc: "Пара, скелі, природа", en: "(onsen, hot spring, steam, rocks, outdoor bath, falling leaves, mist:0.9)" },
+                { ua: "Шкільний клас", desc: "Порожні парти, світло з вікна", en: "(classroom, empty desks, chalk board, dramatic window light, dust motes:0.9)" },
+                { ua: "Космічний корабль / Лабораторія", desc: "Неонові панелі, трубки", en: "(sci-fi laboratory, control panels, glowing blue wires, tubes, reflections:0.9)" },
+                { ua: "Відкритий балкон вночі", desc: "Нічне небо і вітер", en: "(balcony, night sky, city lights background, wind blowing, cinematic:0.9)" },
+                { ua: "Розкішний тронний зал", desc: "Мармур, червоні килими, золото", en: "(throne room, grand palace, marble pillars, red carpet, dramatic lighting:0.9)" }
             ]
         }
     ];
@@ -450,3 +446,8 @@
 
 </body>
 </html>
+"""
+
+with open("promt_castom.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("Expanded promt_castom.html successfully.")
