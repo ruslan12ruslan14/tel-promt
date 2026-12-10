@@ -14,6 +14,7 @@
             --muted: #a4b0be;
             --border: #2f3542;
             --success: #2ed573;
+            --badge: #ec4899;
         }
 
         * {
@@ -136,10 +137,27 @@
             border-color: var(--accent);
         }
 
+        .tag-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
         .tag-ua {
             font-weight: 600;
             font-size: 0.92rem;
             color: var(--text);
+        }
+
+        .badge-new {
+            background: var(--badge);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
         .tag-desc {
@@ -198,8 +216,6 @@
                 { ua: "Деталізований хентай-арт", desc: "Високий рівень опрацювання ілюстрації", en: "(Hentai, detailed hentai art, masterpiece, best quality, very aesthetic:1.25)" },
                 { ua: "Цифрова ілюстрація", desc: "Чіткі лінії та висока деталізація", en: "(Anime hentai, digital illustration, sharp focus, intricate details:1.25)" },
                 { ua: "Цел-шейдинг і чистий контур", desc: "Класичний стиль з чіткими межами тіней", en: "(2D hentai, vibrant colors, cel shading, clean lines, highres, absurdres:1.25)" },
-                { ua: "Ручний малюнок / Живопис пензлем", desc: "Якісний ефект ручного малювання з живими мазками, текстурою полотна та художнім лайном", en: "(hand-drawn, traditional media, digital painting, visible brushstrokes, sketchy lineart, textured canvas, fine art illustration, masterpiece:1.3)" },
-                { ua: "Акварель та туш (Художній арт)", desc: "Витончений ручний лайн пером із м'якими акварельними переливами на папері", en: "(watercolor medium, ink lineart, hand-painted, soft color bleeding, watercolor paper texture, artistic illustration, masterpiece:1.25)" },
                 { ua: "Мальовничий стиль та світло", desc: "М'які переходи та атмосферні промені", en: "(painterly style, soft lighting, dynamic shading, masterpiece, volumetric lighting:1.25)" },
                 { ua: "Ретро-аніме 90-х", desc: "Естетика старих аніме з зернистістю плівки", en: "(retro anime style, 90s aesthetic, cel shading, analog film grain:1.25)" },
                 { ua: "Глянцевий фініш та відблиски", desc: "Реалістичні віддзеркалення та контраст", en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)" }
@@ -306,6 +322,7 @@
             items: [
                 { ua: "Вагінальне проникнення", desc: "Класичний акт із деталізацією рідин", en: "(furry vagina, sex, penetration, fluid leaking:1.1)" },
                 { ua: "Оральний секс (Мінет / Deepthroat)", desc: "Глибокий орал з поглядом вгору і слиною", en: "(blowjob, furry penis, deepthroat, saliva string, sex, look up:1.1)" },
+                { ua: "Кунілінгус (Куні)", badge: "новинка для Лоли", desc: "Оральна стимуляція язиком з деталізацією вологи", en: "(cunnilingus, oral on pussy, licking pussy, furry vagina, dripping wet, sex:1.1)" },
                 { ua: "Анальний секс", desc: "Анальне проникнення, напруження", en: "(anal sex, furry, tight pucker, stretching, heavy sweating:1.1)" },
                 { ua: "Наїзниця (Зверху)", desc: "Активна позиція персонажа зверху", en: "(cowgirl position, riding furry penis, sex, bouncing, fluid dynamics:1.1)" },
                 { ua: "Стимуляція грудьми (Paizuri)", desc: "Міжгрудний секс з поглядом на партнера", en: "(paizuri, furry breasts, cleavage sex, looking up, thick cum:1.1)" },
@@ -381,8 +398,12 @@
                 const card = document.createElement('div');
                 card.className = 'tag-card';
                 card.dataset.key = key;
+                const badgeHtml = item.badge ? `<span class="badge-new">${item.badge}</span>` : '';
                 card.innerHTML = `
-                    <div class="tag-ua">${item.ua}</div>
+                    <div class="tag-header">
+                        <div class="tag-ua">${item.ua}</div>
+                        ${badgeHtml}
+                    </div>
                     <div class="tag-desc">${item.desc}</div>
                     <div class="tag-en">${item.en}</div>
                 `;
@@ -423,14 +444,14 @@
 
         if (!hasFurryRace) {
             rawText = rawText
-                .replace(/\bfurry\s+vagina\b/gi, 'vagina')
-                .replace(/\bfurry\s+penis\b/gi, 'penis')
-                .replace(/\bfurry\s+breasts\b/gi, 'breasts')
-                .replace(/\bfurry\s+sex\b/gi, 'sex')
-                .replace(/\bfurry\s+paws\b/gi, 'feet')
-                .replace(/,\s*furry\b/gi, '')
-                .replace(/\b(white|black|orange|grey|brown|two-tone|spotted|striped|pastel pink|glowing)\s+fur\b/gi, '$1 hair')
-                .replace(/\bfur\s+markings\b/gi, 'skin markings');
+                .replace(/furry\s+vagina/gi, 'vagina')
+                .replace(/furry\s+penis/gi, 'penis')
+                .replace(/furry\s+breasts/gi, 'breasts')
+                .replace(/furry\s+sex/gi, 'sex')
+                .replace(/furry\s+paws/gi, 'feet')
+                .replace(/,\s*furry/gi, '')
+                .replace(/(white|black|orange|grey|brown|two-tone|spotted|striped|pastel pink|glowing)\s+fur/gi, '$1 hair')
+                .replace(/fur\s+markings/gi, 'skin markings');
         }
 
         const sourceTag = hasFurryRace ? 'source_furry, ' : '';
