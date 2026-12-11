@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
@@ -215,11 +215,12 @@
             items: [
                 { ua: "Деталізований хентай-арт", desc: "Високий рівень опрацювання ілюстрації", en: "(Hentai, detailed hentai art, masterpiece, best quality, very aesthetic:1.25)" },
                 { ua: "Цифрова ілюстрація", desc: "Чіткі лінії та висока деталізація", en: "(Anime hentai, digital illustration, sharp focus, intricate details:1.25)" },
-                { ua: "Мінімалістичний стиль (Чібі / 2D плоский)", desc: "Спрощена мультяшна анатомія, пласкі тіні, милий 2D-арт без складної промальовки", en: "(minimalist style, chibi, simple shading, flat colors, thick outlines, cute 2d art, simplified anatomy, masterpiece, best quality:1.3)" },
                 { ua: "Цел-шейдинг і чистий контур", desc: "Класичний стиль з чіткими межами тіней", en: "(2D hentai, vibrant colors, cel shading, clean lines, highres, absurdres:1.25)" },
                 { ua: "Мальовничий стиль та світло", desc: "М'які переходи та атмосферні промені", en: "(painterly style, soft lighting, dynamic shading, masterpiece, volumetric lighting:1.25)" },
                 { ua: "Ретро-аніме 90-х", desc: "Естетика старих аніме з зернистістю плівки", en: "(retro anime style, 90s aesthetic, cel shading, analog film grain:1.25)" },
-                { ua: "Глянцевий фініш та відблиски", desc: "Реалістичні віддзеркалення та контраст", en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)" }
+                { ua: "Глянцевий фініш та відблиски", desc: "Реалістичні віддзеркалення та контраст", en: "(glossy finish, ambient occlusion, raytraced reflections, high contrast:1.25)" },
+                { ua: "Чібі", desc: "Велика голова, маленьке тіло, милі пропорції та виразні очі", en: "(chibi, deformed, big head, small body, cute proportions, expressive eyes, simplified anatomy, cute 2d art:1.3)" },
+                { ua: "Мінімалізм", desc: "Прості пласкі тіні, чистий контур і спрощена подача", en: "(minimalist style, simple shading, flat colors, thick outlines, clean 2d art, simplified anatomy, masterpiece, best quality:1.3)" }
             ]
         },
         {
@@ -441,20 +442,20 @@
             return;
         }
 
-        const hasFurryRace = items.some(x => x.catIdx === 2 && x.isFurry === true);
+        const hasFurryRace = items.some(x => x.catIdx === 3 && x.isFurry === true);
 
         let rawText = items.map(x => x.en).join(', ');
 
         if (!hasFurryRace) {
             rawText = rawText
-                .replace(/\bfurry\s+vagina\b/gi, 'vagina')
-                .replace(/\bfurry\s+penis\b/gi, 'penis')
-                .replace(/\bfurry\s+breasts\b/gi, 'breasts')
-                .replace(/\bfurry\s+sex\b/gi, 'sex')
-                .replace(/\bfurry\s+paws\b/gi, 'feet')
-                .replace(/,\s*furry\b/gi, '')
-                .replace(/\b(white|black|orange|grey|brown|two-tone|spotted|striped|pastel pink|glowing)\s+fur\b/gi, '$1 hair')
-                .replace(/\bfur\s+markings\b/gi, 'skin markings');
+                .replace(/\\bfurry\\s+vagina\\b/gi, 'vagina')
+                .replace(/\\bfurry\\s+penis\\b/gi, 'penis')
+                .replace(/\\bfurry\\s+breasts\\b/gi, 'breasts')
+                .replace(/\\bfurry\\s+sex\\b/gi, 'sex')
+                .replace(/\\bfurry\\s+paws\\b/gi, 'feet')
+                .replace(/,\\s*furry\\b/gi, '')
+                .replace(/\\b(white|black|orange|grey|brown|two-tone|spotted|striped|pastel pink|glowing)\\s+fur\\b/gi, '$1 hair')
+                .replace(/\\bfur\\s+markings\\b/gi, 'skin markings');
         }
 
         const sourceTag = hasFurryRace ? 'source_furry, ' : '';
@@ -502,3 +503,9 @@
 
 </body>
 </html>
+"""
+
+with open("promt_castom_9-v4.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Saved promt_castom_9-v4.html")
